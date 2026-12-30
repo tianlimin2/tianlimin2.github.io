@@ -1,0 +1,34 @@
+# ─────────────────────────────────────────────────────────────
+# Your profile. Edit it in Pages CMS → "Profile" (recommended).
+# Everything in [brackets] is a placeholder to replace.
+# ─────────────────────────────────────────────────────────────
+name: Your Name
+shortName: YN
+position: PhD Researcher in Your Field
+affiliation: Your University
+affiliationUrl: https://example.org
+location: City, Country
+email: your.name@example.org
+photo: ""
+tagline: "I study *how [your topic] works* — combining [method A] and [method B] to answer *[the big question]*."
+bio: "I am a researcher at Your University working on [your topic]. My work sits at the intersection of [field A] and [field B]. Replace this short bio in Pages CMS → Profile; it is also used as the description search engines show."
+status:
+  show: true
+  text: Open to postdoc positions · 2027
+interests:
+  - Your main research area
+  - A second research theme
+  - Methods you are known for
+  - An application domain
+  - Something you want to explore
+authorNames:
+  - Y. Name
+links:
+  - label: Google Scholar
+    url: https://scholar.google.com/
+  - label: ORCID
+    url: https://orcid.org/
+  - label: GitHub
+    url: https://github.com/tianlimin2
+  - label: LinkedIn
+    url: https://www.linkedin.com/

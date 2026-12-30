@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { period } from '../lib/data';
+
+interface Props {
+  entry: CollectionEntry<'research'>;
+  index: number;
+  accent?: string;
+  large?: boolean;
+}
+
+const { entry, index, accent, large = false } = Astro.props;
+const d = entry.data;
+const classes = ['card', 'card-link', 'research-card', accent ? `bg-${accent}` : '', large ? 'is-large' : '']
+  .filter(Boolean)
+  .join(' ');
+---
+
+<a class={classes} href={`/research/${entry.id}/`}>
+  {d.cover && <img class="research-cover" src={d.cover} alt={d.coverAlt ?? ''} loading="lazy" />}
+  <div class="research-body">
+    <div class="research-meta">
+      <span class={`status status-${d.status}`}>{d.status === 'ongoing' ? 'Ongoing' : 'Completed'}</span>
+      <span>{period(d.start, d.end)}</span>
+    </div>
+    <h3 class="research-title">{d.title}</h3>
+    <p class="research-summary">{d.summary}</p>
+    {
+      d.tags.length > 0 && (
+        <ul class="tags">
+          {d.tags.map((t) => (
+            <li class="tag">{t}</li>
+          ))}
+        </ul>
+      )
+    }
+    <span class="research-more">Read more →</span>
+  </div>
+  <span class="research-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+</a>

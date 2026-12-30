@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import { getProfile, getPublications, myNames, PUB_TYPE_PLURAL, type Publication } from '../lib/data';
+
+const profile = await getProfile();
+const names = myNames(profile);
+const pubs = await getPublications();
+
+const years = [...new Set(pubs.map((p) => p.year))].sort((a, b) => b - a);
+const byYear = years.map((year) => ({ year, items: pubs.filter((p) => p.year === year) }));
+
+const counts = new Map<Publication['type'], number>();
+for (const p of pubs) counts.set(p.type, (counts.get(p.type) ?? 0) + 1);
+const types = [...counts.entries()];
+
+const profileLinks = profile.links.filter((l) => /scholar|orcid|researchgate|dblp|semantic/i.test(`${l.label} ${l.url}`));
+---
+
+<BaseLayout title="Publications" description={`Publications by ${profile.name}, with PDFs, code and BibTeX.`} ogKey="publications">
+  <PageHeader
+    label="Publications"
+    title="Papers & preprints"
+    intro="Everything I have published, newest first. Click BibTeX to copy a citation."
+    accent="yellow"
+  >
+    {
+      profileLinks.length > 0 && (
+        <div class="link-row">
+          {profileLinks.map((l) => (
+            <a class="btn" href={l.url} target="_blank" rel="noopener">
+              {`${l.label} ↗`}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </PageHeader>
+
+  <section class="section">
+    <div class="wrap">
+      {
+        types.length > 1 && (
+          <div class="filters" role="group" aria-label="Filter by type" data-filters hidden>
+            <button type="button" class="btn btn-sm filter" data-filter="all" aria-pressed="true">
+              All <span class="count">{pubs.length}</span>
+            </button>
+            {types.map(([type, count]) => (
+              <button type="button" class="btn btn-sm filter" data-filter={type} aria-pressed="false">
+                {PUB_TYPE_PLURAL[type]} <span class="count">{count}</span>
+              </button>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        byYear.map((group) => (
+          <div class="pub-year-group" data-year-group>
+            <h2 class="pub-year">{group.year}</h2>
+            <div class="pub-list">
+              {group.items.map((pub) => (
+                <PublicationItem pub={pub} names={names} />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+
+      {pubs.length === 0 && <p class="card empty">No publications yet — add them in the Publications section of Pages CMS.</p>}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-filters]');
+  if (bar) {
+    bar.hidden = false;
+    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-year-group]'));
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter ?? 'all';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        groups.forEach((group) => {
+          let visible = 0;
+          group.querySelectorAll<HTMLElement>('.pub').forEach((pub) => {
+            const show = filter === 'all' || pub.dataset.type === filter;
+            pub.hidden = !show;
+            if (show) visible += 1;
+          });
+          group.hidden = visible === 0;
+        });
+      });
+    });
+  }
+</script>

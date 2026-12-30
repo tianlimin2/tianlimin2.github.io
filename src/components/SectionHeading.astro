@@ -1,0 +1,18 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  href?: string;
+  linkText?: string;
+}
+
+const { label, title, href, linkText } = Astro.props;
+---
+
+<div class="section-head">
+  <div>
+    <p class="section-label">{label}</p>
+    <h2 class="section-title">{title}</h2>
+  </div>
+  {href && linkText && <a class="arrow-link" href={href}>{`${linkText} →`}</a>}
+</div>

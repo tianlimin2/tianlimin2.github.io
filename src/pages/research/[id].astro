@@ -1,0 +1,87 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { period } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('research');
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={d.title} description={d.summary} ogKey={`research/${entry.id}`} type="article">
+  <header class="page-header">
+    <div class="wrap">
+      <a class="back-link" href="/research/">← All research</a>
+      <p class="page-label bg-sky">{d.status === 'ongoing' ? 'Ongoing project' : 'Completed project'}</p>
+      <h1 class="page-title">{d.title}</h1>
+      <p class="page-intro">{d.summary}</p>
+      {
+        d.tags.length > 0 && (
+          <div class="meta-row">
+            <ul class="tags">
+              {d.tags.map((t) => (
+                <li class="tag">{t}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      {
+        d.links.length > 0 && (
+          <div class="link-row">
+            {d.links.map((l, i) => (
+              <a class={i === 0 ? 'btn btn-yellow' : 'btn'} href={l.url} target="_blank" rel="noopener">
+                {`${l.label} ↗`}
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <article>
+      {
+        d.cover && (
+          <figure class="cover-figure">
+            <img src={d.cover} alt={d.coverAlt ?? ''} />
+          </figure>
+        )
+      }
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+    <aside class="card aside-card bg-yellow">
+      <h2>Project facts</h2>
+      <dl class="facts">
+        <dt>Period</dt>
+        <dd>{period(d.start, d.end)}</dd>
+        {
+          d.role && (
+            <Fragment>
+              <dt>My role</dt>
+              <dd>{d.role}</dd>
+            </Fragment>
+          )
+        }
+        {
+          d.collaborators.length > 0 && (
+            <Fragment>
+              <dt>Collaborators</dt>
+              <dd>{d.collaborators.join(', ')}</dd>
+            </Fragment>
+          )
+        }
+        <dt>Status</dt>
+        <dd>{d.status === 'ongoing' ? 'Ongoing' : 'Completed'}</dd>
+      </dl>
+    </aside>
+  </div>
+</BaseLayout>

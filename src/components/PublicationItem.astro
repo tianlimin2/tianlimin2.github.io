@@ -1,0 +1,88 @@
+---
+import { doiUrl, isMe, PUB_TYPE_LABELS, toBibtex, type Publication } from '../lib/data';
+
+interface Props {
+  pub: Publication;
+  names: string[];
+  compact?: boolean;
+}
+
+const { pub, names, compact = false } = Astro.props;
+const bib = toBibtex(pub);
+const candidates: { label: string; url?: string }[] = [
+  { label: 'PDF', url: pub.pdf },
+  { label: 'DOI', url: pub.doi ? doiUrl(pub.doi) : undefined },
+  { label: 'Link', url: pub.url },
+  { label: 'Code', url: pub.code },
+  { label: 'Data', url: pub.data },
+  { label: 'Slides', url: pub.slides },
+];
+const links = candidates.filter((l): l is { label: string; url: string } => Boolean(l.url));
+---
+
+<article class="pub" data-type={pub.type}>
+  <div class="pub-side">
+    <span class={`badge badge-${pub.type}`}>{PUB_TYPE_LABELS[pub.type]}</span>
+    {pub.status && <span class="pub-status">{pub.status}</span>}
+  </div>
+  <div class="pub-main">
+    <h3 class="pub-title">{pub.title}</h3>
+    <p class="pub-authors">
+      {
+        pub.authors.map((a, i) => (
+          <Fragment>
+            {i > 0 ? ', ' : ''}
+            <span class={isMe(a, names) ? 'me' : undefined}>{a}</span>
+          </Fragment>
+        ))
+      }
+    </p>
+    <p class="pub-venue">
+      <em>{pub.venue}</em>
+      {`, ${pub.year}`}
+      {pub.award && <span class="pub-award">{`★ ${pub.award}`}</span>}
+    </p>
+    {
+      !compact && pub.abstract && (
+        <details class="pub-abstract">
+          <summary>Abstract</summary>
+          <p>{pub.abstract}</p>
+        </details>
+      )
+    }
+    <div class="pub-links">
+      {
+        links.map((l) => (
+          <a class="btn btn-sm" href={l.url} target="_blank" rel="noopener">
+            {l.label}
+          </a>
+        ))
+      }
+      <details class="bib">
+        <summary class="btn btn-sm">BibTeX</summary>
+        <div class="bib-box">
+          <pre><code>{bib}</code></pre>
+          <button type="button" class="btn btn-sm btn-yellow" data-copy-bib>Copy</button>
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
+
+<script>
+  document.addEventListener('click', async (event) => {
+    const target = event.target as HTMLElement | null;
+    const button = target?.closest<HTMLButtonElement>('[data-copy-bib]');
+    if (!button) return;
+    const code = button.parentElement?.querySelector('code')?.textContent ?? '';
+    try {
+      await navigator.clipboard.writeText(code);
+      button.textContent = 'Copied!';
+    } catch (e) {
+      button.textContent = 'Select & copy';
+    }
+    window.setTimeout(() => {
+      button.textContent = 'Copy';
+    }, 1800);
+  });
+</script>

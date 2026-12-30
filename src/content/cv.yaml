@@ -1,0 +1,100 @@
+# ─────────────────────────────────────────────────────────────
+# Your CV. Edit it in Pages CMS → "CV" (recommended).
+# Publications are NOT here — they come from publications.yaml.
+# ─────────────────────────────────────────────────────────────
+education:
+  - degree: PhD in Your Field
+    institution: Your University
+    location: City, Country
+    start: "2023"
+    thesis: "[Working title of your dissertation]"
+    advisor: Prof. [Advisor Name]
+    details: []
+  - degree: MSc in Your Field
+    institution: Previous University
+    location: City, Country
+    start: "2021"
+    end: "2023"
+    thesis: "[Title of your master's thesis]"
+    details:
+      - Graduated with distinction (replace or delete)
+  - degree: BSc in Your Field
+    institution: First University
+    location: City, Country
+    start: "2017"
+    end: "2021"
+    details: []
+
+positions:
+  - title: Doctoral Researcher
+    org: "[Lab / Group name], Your University"
+    location: City, Country
+    start: "2023"
+    details:
+      - "[What you do — one line about your main responsibility]"
+  - title: Research Assistant
+    org: "[Lab / Group name], Previous University"
+    location: City, Country
+    start: "2021"
+    end: "2023"
+    details:
+      - "[What you worked on]"
+
+awards:
+  - title: "[Scholarship or fellowship name]"
+    org: "[Funding body]"
+    year: "2024"
+    note: "[Amount or one-line description — optional]"
+  - title: "[Best poster / paper award]"
+    org: "[Conference name]"
+    year: "2023"
+
+talks:
+  - title: "[Title of your talk]"
+    event: "[Conference or seminar name]"
+    location: City, Country
+    date: "2025"
+    kind: Contributed talk
+  - title: "[Title of your poster]"
+    event: "[Conference name]"
+    location: City, Country
+    date: "2024"
+    kind: Poster
+
+teaching:
+  - role: Teaching Assistant
+    course: "[Course name]"
+    institution: Your University
+    term: Winter 2024/25
+
+service:
+  - role: Reviewer
+    detail: "[Journal or conference names]"
+    year: "2024–present"
+  - role: "[Organising committee member]"
+    detail: "[Workshop / seminar series]"
+    year: "2025"
+
+skills:
+  - group: Methods
+    items:
+      - "[Method 1]"
+      - "[Method 2]"
+      - "[Method 3]"
+  - group: Programming
+    items:
+      - Python
+      - R
+      - Git
+  - group: Tools
+    items:
+      - LaTeX
+      - "[Lab equipment or software]"
+
+languages:
+  - name: Chinese
+    level: Native
+  - name: English
+    level: Fluent (C1)
+  - name: German
+    level: Intermediate (B1)

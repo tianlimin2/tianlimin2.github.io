@@ -1,0 +1,35 @@
+---
+import { getProfile } from '../lib/data';
+
+const profile = await getProfile();
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <div>
+      <p class="footer-kicker">Say hello</p>
+      <a class="footer-email" href={`mailto:${profile.email}`}>{profile.email}</a>
+    </div>
+    {
+      profile.links.length > 0 && (
+        <ul class="footer-links">
+          {profile.links.map((l) => (
+            <li>
+              <a href={l.url} target="_blank" rel="me noopener">{`${l.label} ↗`}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+  <div class="wrap footer-bottom">
+    <p>{`© ${year} ${profile.name}`}</p>
+    <ul class="footer-meta">
+      <li><a href="/rss.xml">RSS</a></li>
+      <li><a href="/impressum/">Impressum</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+    </ul>
+    <p>No cookies · No tracking · Built with Astro</p>
+  </div>
+</footer>

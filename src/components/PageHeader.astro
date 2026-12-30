@@ -1,0 +1,19 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  intro?: string;
+  accent?: 'yellow' | 'sky' | 'pink' | 'mint' | 'lilac' | 'orange';
+}
+
+const { label, title, intro, accent = 'yellow' } = Astro.props;
+---
+
+<header class="page-header">
+  <div class="wrap">
+    <p class={`page-label bg-${accent}`}>{label}</p>
+    <h1 class="page-title">{title}</h1>
+    {intro && <p class="page-intro">{intro}</p>}
+    <slot />
+  </div>
+</header>

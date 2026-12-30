@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { formatDate, getPage } from '../lib/data';
+
+const page = await getPage('now');
+const { Content } = await render(page);
+---
+
+<BaseLayout title={page.data.title} description={page.data.description} ogKey="now">
+  <PageHeader label="/now" title={page.data.title} intro={page.data.description} accent="lilac">
+    {
+      page.data.updated && (
+        <div class="meta-row">
+          <span class="sticker bg-yellow">{`Updated ${formatDate(page.data.updated)}`}</span>
+        </div>
+      )
+    }
+  </PageHeader>
+
+  <div class="wrap article-layout single">
+    <article class="prose">
+      <Content />
+      <hr />
+      <p class="muted">
+        This is a <a href="https://nownownow.com/about" target="_blank" rel="noopener">/now page</a>: a snapshot of what I am focused on at
+        this point in my life.
+      </p>
+    </article>
+  </div>
+</BaseLayout>

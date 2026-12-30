@@ -1,0 +1,26 @@
+{
+  "name": "academic-site",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "assets": "node scripts/build-assets.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "astro": "^7.5.5",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

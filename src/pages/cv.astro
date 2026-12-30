@@ -1,0 +1,235 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  formatDate,
+  getCv,
+  getProfile,
+  getPublications,
+  isMe,
+  myNames,
+  period,
+  PUB_TYPE_PLURAL,
+  slugify,
+  type Publication,
+} from '../lib/data';
+
+const profile = await getProfile();
+const cv = await getCv();
+const pubs = await getPublications();
+const names = myNames(profile);
+const site = Astro.site?.href ?? '/';
+const host = Astro.site?.host ?? '';
+const pdfName = `${slugify(profile.name) || 'cv'}-cv.pdf`;
+
+const typeOrder: Publication['type'][] = ['journal', 'conference', 'workshop', 'chapter', 'preprint', 'thesis', 'other'];
+const pubGroups = typeOrder
+  .map((type) => ({ type, items: pubs.filter((p) => p.type === type) }))
+  .filter((g) => g.items.length > 0);
+---
+
+<BaseLayout title="CV" description={`Curriculum vitae of ${profile.name}.`} ogKey="cv">
+  <div class="wrap cv-wrap">
+    <header class="card cv-header">
+      <div>
+        <h1 class="cv-name">{profile.name}</h1>
+        <p class="cv-role">{`${profile.position}, ${profile.affiliation}`}</p>
+        <ul class="cv-contact">
+          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a href={site}>{host}</a></li>
+          {profile.location && <li>{profile.location}</li>}
+          {
+            profile.links.map((l) => (
+              <li>
+                <a href={l.url}>{l.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="cv-actions no-print">
+        <a class="btn btn-yellow" href="/cv.pdf" download={pdfName}>Download PDF</a>
+        <span class="cv-updated">{`Updated ${formatDate(new Date())}`}</span>
+      </div>
+    </header>
+
+    {
+      profile.interests.length > 0 && (
+        <section class="cv-section">
+          <h2>Research interests</h2>
+          <p>{profile.interests.join(' · ')}</p>
+        </section>
+      )
+    }
+
+    {
+      cv.education.length > 0 && (
+        <section class="cv-section">
+          <h2>Education</h2>
+          {cv.education.map((e) => (
+            <div class="cv-row">
+              <div class="cv-when">{period(e.start, e.end)}</div>
+              <div class="cv-what">
+                <h3>{e.degree}</h3>
+                <p class="cv-org">{e.location ? `${e.institution}, ${e.location}` : e.institution}</p>
+                {e.thesis && <p>{`Thesis: ${e.thesis}`}</p>}
+                {e.advisor && <p>{`Advisor: ${e.advisor}`}</p>}
+                {e.details.length > 0 && (
+                  <ul>
+                    {e.details.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      cv.positions.length > 0 && (
+        <section class="cv-section">
+          <h2>Positions</h2>
+          {cv.positions.map((p) => (
+            <div class="cv-row">
+              <div class="cv-when">{period(p.start, p.end)}</div>
+              <div class="cv-what">
+                <h3>{p.title}</h3>
+                <p class="cv-org">{p.location ? `${p.org}, ${p.location}` : p.org}</p>
+                {p.details.length > 0 && (
+                  <ul>
+                    {p.details.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      pubGroups.length > 0 && (
+        <section class="cv-section">
+          <h2>Publications</h2>
+          {pubGroups.map((group) => (
+            <Fragment>
+              <h3 class="cv-subhead">{PUB_TYPE_PLURAL[group.type]}</h3>
+              <ol class="cv-pubs">
+                {group.items.map((pub) => (
+                  <li>
+                    {pub.authors.map((a, i) => (
+                      <Fragment>
+                        {i > 0 ? ', ' : ''}
+                        {isMe(a, names) ? <strong>{a}</strong> : a}
+                      </Fragment>
+                    ))}
+                    {`. ${pub.title}. `}
+                    <em>{pub.venue}</em>
+                    {`, ${pub.year}.`}
+                    {pub.status ? ` (${pub.status})` : ''}
+                    {pub.award ? ` ★ ${pub.award}` : ''}
+                  </li>
+                ))}
+              </ol>
+            </Fragment>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      cv.awards.length > 0 && (
+        <section class="cv-section">
+          <h2>Awards & funding</h2>
+          {cv.awards.map((a) => (
+            <div class="cv-row">
+              <div class="cv-when">{a.year}</div>
+              <div class="cv-what">
+                <h3>{a.title}</h3>
+                {a.org && <p class="cv-org">{a.org}</p>}
+                {a.note && <p>{a.note}</p>}
+              </div>
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      cv.talks.length > 0 && (
+        <section class="cv-section">
+          <h2>Talks & presentations</h2>
+          {cv.talks.map((t) => (
+            <div class="cv-row">
+              <div class="cv-when">{t.date}</div>
+              <div class="cv-what">
+                <h3>{t.url ? <a href={t.url}>{t.title}</a> : t.title}</h3>
+                <p class="cv-org">{[t.kind, t.event, t.location].filter(Boolean).join(' · ')}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      cv.teaching.length > 0 && (
+        <section class="cv-section">
+          <h2>Teaching</h2>
+          {cv.teaching.map((t) => (
+            <div class="cv-row">
+              <div class="cv-when">{t.term}</div>
+              <div class="cv-what">
+                <h3>{`${t.role} — ${t.course}`}</h3>
+                {t.institution && <p class="cv-org">{t.institution}</p>}
+              </div>
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      cv.service.length > 0 && (
+        <section class="cv-section">
+          <h2>Service</h2>
+          {cv.service.map((s) => (
+            <div class="cv-row">
+              <div class="cv-when">{s.year ?? ''}</div>
+              <div class="cv-what">
+                <h3>{s.role}</h3>
+                {s.detail && <p class="cv-org">{s.detail}</p>}
+              </div>
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      (cv.skills.length > 0 || cv.languages.length > 0) && (
+        <section class="cv-section">
+          <h2>Skills & languages</h2>
+          <dl class="cv-skills">
+            {cv.skills.map((s) => (
+              <Fragment>
+                <dt>{s.group}</dt>
+                <dd>{s.items.join(', ')}</dd>
+              </Fragment>
+            ))}
+            {cv.languages.length > 0 && (
+              <Fragment>
+                <dt>Languages</dt>
+                <dd>{cv.languages.map((l) => `${l.name} (${l.level})`).join(', ')}</dd>
+              </Fragment>
+            )}
+          </dl>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

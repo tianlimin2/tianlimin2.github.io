@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { formatDate, getPosts, isoDate } from '../../lib/data';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="Blog" description="Notes on research, methods and academic life." ogKey="blog">
+  <PageHeader label="Blog" title="Writing" intro="Notes on research, methods, tools and academic life." accent="orange">
+    <div class="link-row">
+      <a class="btn" href="/rss.xml">Subscribe via RSS</a>
+    </div>
+  </PageHeader>
+
+  <section class="section">
+    <div class="wrap">
+      {
+        posts.length > 0 ? (
+          <div class="post-cards">
+            {posts.map((post) => (
+              <a class="card card-link post-card" href={`/blog/${post.id}/`}>
+                <time class="post-date" datetime={isoDate(post.data.date)}>
+                  {formatDate(post.data.date)}
+                </time>
+                <div>
+                  <h2>{post.data.title}</h2>
+                  <p>{post.data.description}</p>
+                  {post.data.tags.length > 0 && (
+                    <ul class="tags">
+                      {post.data.tags.map((t) => (
+                        <li class="tag">{t}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="card empty">No posts yet.</p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

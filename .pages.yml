@@ -1,0 +1,279 @@
+# Pages CMS configuration — https://pagescms.org
+# Open https://app.pagescms.org, sign in with GitHub and pick this repository.
+
+media:
+  - name: images
+    label: Images
+    input: public/images
+    output: /images
+    categories: [image]
+    rename: safe
+  - name: files
+    label: Files (PDFs)
+    input: public/files
+    output: /files
+    categories: [document]
+    rename: safe
+
+content:
+  - name: profile
+    label: Profile
+    type: file
+    path: src/content/profile.yaml
+    fields:
+      - name: name
+        label: Full name
+        type: string
+        required: true
+      - name: shortName
+        label: Initials (logo)
+        type: string
+        description: "Two letters shown in the logo, e.g. **YN**. Leave empty to generate them from your name."
+      - name: position
+        type: string
+        required: true
+        description: "e.g. PhD Researcher in Computational Biology"
+      - name: affiliation
+        type: string
+        required: true
+      - name: affiliationUrl
+        label: Affiliation website
+        type: string
+      - name: location
+        type: string
+      - name: email
+        type: string
+        required: true
+      - name: photo
+        type: image
+        description: "A portrait, ideally 4:5 (e.g. 800×1000 px). Leave empty to show your initials."
+      - name: tagline
+        type: text
+        required: true
+        description: "One sentence shown in large type on the home page. Wrap words in *asterisks* to highlight them."
+      - name: bio
+        label: Short bio
+        type: text
+        required: true
+        description: "2–4 sentences. Also used as the description in search results."
+      - name: status
+        label: Status sticker
+        type: object
+        fields:
+          - name: show
+            label: Show sticker
+            type: boolean
+            default: true
+          - name: text
+            type: string
+            description: "e.g. Open to postdoc positions · 2027"
+      - name: interests
+        label: Research interests
+        type: string
+        list: true
+      - name: authorNames
+        label: Your name in author lists
+        type: string
+        list: true
+        description: "Variants such as **Y. Name** — these are highlighted in publication author lists."
+      - name: links
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true
+
+  - name: cv
+    label: CV
+    type: file
+    path: src/content/cv.yaml
+    fields:
+      - name: education
+        type: object
+        list: true
+        fields:
+          - { name: degree, type: string, required: true }
+          - { name: institution, type: string, required: true }
+          - { name: location, type: string }
+          - { name: start, type: string, required: true, description: "e.g. 2023" }
+          - { name: end, type: string, description: "Leave empty if ongoing" }
+          - { name: thesis, type: string }
+          - { name: advisor, type: string }
+          - { name: details, type: string, list: true }
+      - name: positions
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string, required: true }
+          - { name: org, label: Organisation, type: string, required: true }
+          - { name: location, type: string }
+          - { name: start, type: string, required: true }
+          - { name: end, type: string, description: "Leave empty if ongoing" }
+          - { name: details, type: string, list: true }
+      - name: awards
+        label: Awards & funding
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string, required: true }
+          - { name: org, label: Organisation, type: string }
+          - { name: year, type: string, required: true }
+          - { name: note, type: string }
+      - name: talks
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string, required: true }
+          - { name: event, type: string, required: true }
+          - { name: location, type: string }
+          - { name: date, type: string, required: true, description: "e.g. 2025 or May 2025" }
+          - { name: kind, type: string, description: "e.g. Invited talk, Poster" }
+          - { name: url, type: string }
+      - name: teaching
+        type: object
+        list: true
+        fields:
+          - { name: role, type: string, required: true }
+          - { name: course, type: string, required: true }
+          - { name: institution, type: string }
+          - { name: term, type: string, required: true }
+      - name: service
+        type: object
+        list: true
+        fields:
+          - { name: role, type: string, required: true }
+          - { name: detail, type: string }
+          - { name: year, type: string }
+      - name: skills
+        type: object
+        list: true
+        fields:
+          - { name: group, type: string, required: true }
+          - { name: items, type: string, list: true }
+      - name: languages
+        type: object
+        list: true
+        fields:
+          - { name: name, type: string, required: true }
+          - { name: level, type: string, required: true }
+
+  - name: publications
+    label: Publications
+    type: file
+    path: src/content/publications.yaml
+    list: true
+    fields:
+      - { name: title, type: string, required: true }
+      - name: authors
+        type: string
+        list: true
+        required: true
+        description: "One author per row, in order."
+      - { name: venue, type: string, required: true, description: "Journal, conference or publisher" }
+      - { name: year, type: number, required: true }
+      - name: type
+        type: select
+        required: true
+        options:
+          values: [journal, conference, workshop, chapter, preprint, thesis, other]
+      - { name: status, type: string, description: "Optional, e.g. In press, Under review" }
+      - { name: doi, label: DOI, type: string, description: "e.g. 10.1000/xyz123" }
+      - { name: url, label: Link, type: string }
+      - name: pdf
+        label: PDF
+        type: file
+        options:
+          media: files
+      - { name: code, type: string }
+      - { name: data, type: string }
+      - { name: slides, type: string }
+      - { name: abstract, type: text }
+      - { name: award, type: string, description: "e.g. Best Paper Award" }
+      - { name: featured, label: Show on home page, type: boolean, default: false }
+
+  - name: research
+    label: Research
+    type: collection
+    path: src/content/research
+    filename: "{primary}.md"
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: summary, type: text, required: true, description: "1–2 sentences for the project card." }
+      - { name: start, type: string, required: true, description: "e.g. 2023" }
+      - { name: end, type: string, description: "Leave empty if ongoing" }
+      - name: status
+        type: select
+        default: ongoing
+        options:
+          values: [ongoing, completed]
+      - { name: role, label: My role, type: string }
+      - { name: collaborators, type: string, list: true }
+      - { name: tags, type: string, list: true }
+      - { name: cover, label: Cover image, type: image }
+      - { name: coverAlt, label: Cover image description, type: string }
+      - name: links
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string, required: true }
+          - { name: url, type: string, required: true }
+      - { name: featured, label: Show on home page, type: boolean, default: false }
+      - { name: order, type: number, default: 100, description: "Lower numbers appear first." }
+      - { name: body, label: Case study, type: rich-text }
+
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: description, type: text, required: true }
+      - { name: date, type: date, required: true }
+      - { name: updated, type: date, default: "" }
+      - { name: tags, type: string, list: true }
+      - { name: draft, label: Draft (hidden), type: boolean, default: false }
+      - { name: body, type: rich-text }
+
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: about
+        label: About
+        type: file
+        path: src/content/pages/about.md
+        fields:
+          - { name: title, type: string, required: true }
+          - { name: description, type: text }
+          - { name: body, type: rich-text }
+      - name: now
+        label: Now
+        type: file
+        path: src/content/pages/now.md
+        fields:
+          - { name: title, type: string, required: true }
+          - { name: description, label: Summary, type: text, description: "Shown on the home page." }
+          - { name: updated, type: date }
+          - { name: body, type: rich-text }
+      - name: impressum
+        label: Impressum
+        type: file
+        path: src/content/pages/impressum.md
+        fields:
+          - { name: title, type: string, required: true }
+          - { name: description, type: text }
+          - { name: updated, type: date }
+          - { name: body, type: rich-text }
+      - name: privacy
+        label: Privacy
+        type: file
+        path: src/content/pages/privacy.md
+        fields:
+          - { name: title, type: string, required: true }
+          - { name: description, type: text }
+          - { name: updated, type: date }
+          - { name: body, type: rich-text }

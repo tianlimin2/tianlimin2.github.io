@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ResearchCard from '../components/ResearchCard.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import {
+  accentAt,
+  formatDate,
+  getPage,
+  getPosts,
+  getProfile,
+  getPublications,
+  getResearch,
+  highlight,
+  initials,
+  myNames,
+} from '../lib/data';
+
+const profile = await getProfile();
+const names = myNames(profile);
+const mark = initials(profile);
+
+const allResearch = await getResearch();
+const featuredResearch = allResearch.filter((r) => r.data.featured);
+const research = (featuredResearch.length ? featuredResearch : allResearch).slice(0, 3);
+
+const pubs = await getPublications();
+const featuredPubs = pubs.filter((p) => p.featured);
+const selectedPubs = (featuredPubs.length ? featuredPubs : pubs).slice(0, 3);
+
+const posts = (await getPosts()).slice(0, 3);
+const now = await getPage('now');
+
+const tagline = highlight(profile.tagline);
+const interests = profile.interests.length ? profile.interests : ['Research'];
+const tickerItems = [...interests, ...interests, ...interests];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.position,
+  affiliation: { '@type': 'Organization', name: profile.affiliation, url: profile.affiliationUrl },
+  url: Astro.site?.href,
+  email: `mailto:${profile.email}`,
+  knowsAbout: profile.interests,
+  sameAs: profile.links.map((l) => l.url),
+};
+---
+
+<BaseLayout jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        {
+          profile.status?.show && profile.status.text && (
+            <p class="sticker bg-mint">
+              <span class="dot" aria-hidden="true"></span>
+              {profile.status.text}
+            </p>
+          )
+        }
+        <h1 class="hero-name">{profile.name}</h1>
+        <p class="hero-role">
+          {`${profile.position} `}
+          <span class="at">@</span>
+          {' '}
+          {profile.affiliationUrl ? <a href={profile.affiliationUrl}>{profile.affiliation}</a> : profile.affiliation}
+        </p>
+        <p class="hero-tagline">{tagline.map((part) => (part.mark ? <mark class="mark">{part.text}</mark> : part.text))}</p>
+        <div class="hero-actions">
+          <a class="btn btn-yellow" href="/cv/">View CV</a>
+          <a class="btn" href="/publications/">Publications</a>
+          <a class="btn btn-ink" href={`mailto:${profile.email}`}>Email me</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <div class="photo-card">
+          {
+            profile.photo ? (
+              <img src={profile.photo} alt={`Portrait of ${profile.name}`} width="480" height="600" />
+            ) : (
+              <div class="photo-fallback" aria-hidden="true">
+                <span>{mark}</span>
+              </div>
+            )
+          }
+        </div>
+        {profile.location && <figcaption class="photo-caption">{`📍 ${profile.location}`}</figcaption>}
+      </figure>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <h2 class="sr-only">Research interests</h2>
+    <ul class="sr-only">
+      {interests.map((t) => <li>{t}</li>)}
+    </ul>
+    <div class="ticker-track" aria-hidden="true">
+      <ul class="ticker-group">
+        {tickerItems.map((t) => <li class="ticker-item">{t}</li>)}
+      </ul>
+      <ul class="ticker-group" aria-hidden="true">
+        {tickerItems.map((t) => <li class="ticker-item">{t}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap intro-grid">
+      <div>
+        <p class="section-label">In short</p>
+        <h2 class="section-title">Hello!</h2>
+      </div>
+      <div>
+        <p class="intro-text">{profile.bio}</p>
+        <a class="arrow-link" href="/about/">More about me →</a>
+      </div>
+    </div>
+  </section>
+
+  {
+    research.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <SectionHeading label="Research" title="Selected projects" href="/research/" linkText="All projects" />
+          <div class="research-grid featured">
+            {research.map((entry, i) => (
+              <ResearchCard entry={entry} index={i} accent={accentAt(i)} large={i === 0} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    selectedPubs.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <SectionHeading label="Publications" title="Selected papers" href="/publications/" linkText="All publications" />
+          <div class="card panel">
+            <div class="pub-list">
+              {selectedPubs.map((pub) => (
+                <PublicationItem pub={pub} names={names} compact />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="card panel bg-lilac">
+        <h2 class="panel-title">
+          <span>Now</span>
+          {now.data.updated && <span class="post-date">{`Updated ${formatDate(now.data.updated)}`}</span>}
+        </h2>
+        <p class="intro-text">{now.data.description ?? 'What I am focused on at the moment.'}</p>
+        <a class="arrow-link" href="/now/">What I’m doing now →</a>
+      </div>
+      <div class="card panel bg-sky">
+        <h2 class="panel-title">
+          <span>Writing</span>
+          <a class="btn btn-sm" href="/rss.xml">RSS</a>
+        </h2>
+        {
+          posts.length > 0 ? (
+            <ul class="post-list">
+              {posts.map((post) => (
+                <li>
+                  <a href={`/blog/${post.id}/`}>
+                    <span class="post-date">{formatDate(post.data.date)}</span>
+                    <span class="post-title">{post.data.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>First post coming soon.</p>
+          )
+        }
+        <a class="arrow-link" href="/blog/">All posts →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,52 @@
+# ─────────────────────────────────────────────────────────────
+# Your publications, newest first (the site also sorts by year).
+# Edit them in Pages CMS → "Publications" (recommended).
+# type: journal | conference | workshop | chapter | preprint | thesis | other
+# BibTeX is generated automatically from these fields.
+# ─────────────────────────────────────────────────────────────
+- title: "Title of your journal article goes here: a clear statement of the main finding"
+  authors:
+    - Your Name
+    - A. Collaborator
+    - B. Supervisor
+  venue: Journal of Placeholder Studies
+  year: 2026
+  type: journal
+  status: In press
+  url: https://example.org
+  abstract: "Replace with the abstract of your paper. Visitors can expand this on the Publications page. Keep it to a few sentences or paste the full abstract."
+  featured: true
+- title: "A preprint you are proud of — replace with your real title"
+  authors:
+    - Your Name
+    - C. Colleague
+  venue: arXiv / bioRxiv preprint
+  year: 2025
+  type: preprint
+  status: Under review
+  code: https://github.com/tianlimin2
+  featured: true
+- title: "Your conference paper title: method, setting and result"
+  authors:
+    - D. Coauthor
+    - Your Name
+    - B. Supervisor
+  venue: Proceedings of the Placeholder Conference (PC 2025)
+  year: 2025
+  type: conference
+  award: Best Paper Award
+  url: https://example.org
+  featured: true
+- title: "An earlier workshop paper — replace or delete"
+  authors:
+    - Your Name
+    - E. Friend
+  venue: Workshop on Interesting Things @ Placeholder Conference
+  year: 2024
+  type: workshop
+- title: "Title of your master's thesis"
+  authors:
+    - Your Name
+  venue: MSc thesis, Previous University
+  year: 2023
+  type: thesis

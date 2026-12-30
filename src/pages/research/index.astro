@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import { accentAt, getResearch } from '../../lib/data';
+
+const research = await getResearch();
+const ongoing = research.filter((r) => r.data.status === 'ongoing');
+const completed = research.filter((r) => r.data.status === 'completed');
+---
+
+<BaseLayout title="Research" description="Research projects — the questions, methods and results." ogKey="research">
+  <PageHeader
+    label="Research"
+    title="Research projects"
+    intro="The questions I work on, how I approach them, and what we have found so far."
+    accent="sky"
+  />
+
+  {
+    ongoing.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-label">{`Ongoing · ${ongoing.length}`}</p>
+              <h2 class="section-title">Current work</h2>
+            </div>
+          </div>
+          <div class="research-grid cols-2">
+            {ongoing.map((entry, i) => (
+              <ResearchCard entry={entry} index={i} accent={accentAt(i)} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    completed.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-label">{`Completed · ${completed.length}`}</p>
+              <h2 class="section-title">Past projects</h2>
+            </div>
+          </div>
+          <div class="research-grid cols-2">
+            {completed.map((entry, i) => (
+              <ResearchCard entry={entry} index={ongoing.length + i} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    research.length === 0 && (
+      <section class="section">
+        <div class="wrap">
+          <p class="card empty">No projects yet — add one in the Research section of Pages CMS.</p>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

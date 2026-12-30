@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { getCv, getPage, getProfile } from '../lib/data';
+
+const profile = await getProfile();
+const cv = await getCv();
+const page = await getPage('about');
+const { Content } = await render(page);
+---
+
+<BaseLayout title={page.data.title} description={page.data.description ?? profile.bio} ogKey="about">
+  <PageHeader label="About" title={page.data.title} intro={page.data.description} accent="pink" />
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <Content />
+    </article>
+    <aside class="card aside-card bg-mint">
+      {profile.photo && <img src={profile.photo} alt={`Portrait of ${profile.name}`} style="border: 3px solid #111; border-radius: 10px; margin-bottom: 1.25rem;" />}
+      <h2>Quick facts</h2>
+      <dl class="facts">
+        <dt>Position</dt>
+        <dd>{profile.position}</dd>
+        <dt>Affiliation</dt>
+        <dd>{profile.affiliation}</dd>
+        {
+          profile.location && (
+            <Fragment>
+              <dt>Based in</dt>
+              <dd>{profile.location}</dd>
+            </Fragment>
+          )
+        }
+        {
+          cv.languages.length > 0 && (
+            <Fragment>
+              <dt>Languages</dt>
+              <dd>{cv.languages.map((l) => l.name).join(', ')}</dd>
+            </Fragment>
+          )
+        }
+        <dt>Contact</dt>
+        <dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd>
+      </dl>
+    </aside>
+  </div>
+</BaseLayout>

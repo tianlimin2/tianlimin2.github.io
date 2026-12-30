@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, isoDate } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={d.title} description={d.description} ogKey={`blog/${entry.id}`} type="article">
+  <header class="page-header">
+    <div class="wrap" style="max-width: 860px;">
+      <a class="back-link" href="/blog/">← All posts</a>
+      <p class="page-label bg-orange">
+        <time datetime={isoDate(d.date)}>{formatDate(d.date)}</time>
+      </p>
+      <h1 class="page-title" style="font-size: clamp(2.2rem, 6vw, 4rem);">{d.title}</h1>
+      <p class="page-intro">{d.description}</p>
+      {
+        d.tags.length > 0 && (
+          <div class="meta-row">
+            <ul class="tags">
+              {d.tags.map((t) => (
+                <li class="tag">{t}</li>
+              ))}
+            </ul>
+            {d.updated && <span class="muted">{`Updated ${formatDate(d.updated)}`}</span>}
+          </div>
+        )
+      }
+    </div>
+  </header>
+
+  <div class="wrap article-layout single">
+    <article class="prose">
+      <Content />
+    </article>
+  </div>
+</BaseLayout>
