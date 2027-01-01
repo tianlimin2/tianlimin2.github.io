@@ -7,7 +7,7 @@
  * Any failure exits non-zero, so the deploy is skipped and the live site stays as it was.
  */
 import { createServer } from 'node:http';
-import { mkdir, readFile, stat } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, rmdir, stat } from 'node:fs/promises';
 import { dirname, extname, join, normalize } from 'node:path';
 import { chromium } from 'playwright';
 
@@ -124,6 +124,20 @@ try {
     failed = true;
   }
   await check.close();
+
+  /* ---- 4. Remove temporary OG HTML helper pages & manifest (keep only PNGs) ---- */
+  await rm(join(DIST, 'og', 'manifest.json'), { force: true });
+  for (const key of manifest.keys) {
+    const htmlDir = join(DIST, 'og', key);
+    await rm(join(htmlDir, 'index.html'), { force: true });
+    try {
+      const remaining = await readdir(htmlDir);
+      if (remaining.length === 0) await rmdir(htmlDir);
+    } catch {
+      /* directory already absent or non-empty */
+    }
+  }
+  console.log('✔ cleaned temporary OG helper pages');
 } finally {
   await browser.close();
   server.close();

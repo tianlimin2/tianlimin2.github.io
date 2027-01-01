@@ -106,7 +106,17 @@ export const PUB_TYPE_PLURAL: Record<Publication['type'], string> = {
   other: 'Other',
 };
 
-/** Build a BibTeX entry from the publication fields. */
+/** Format volume(issue):pages + month/year tail for journal/conference citations. */
+export function citationTail(p: Publication) {
+  const vol = p.volume ? (p.issue ? `${p.volume}(${p.issue})` : p.volume) : '';
+  const vp = [vol, p.pages].filter(Boolean).join(':');
+  const date = p.month ? `${p.month} ${p.year}` : String(p.year);
+  return [vp, date].filter(Boolean).join(', ');
+}
+
+const escapeBib = (s: string) => s.replace(/([&%_#])/g, '\\$1');
+
+/** Build a BibTeX entry from the publication fields (with special-char escaping). */
 export function toBibtex(p: Publication) {
   const bibType = {
     journal: 'article',
@@ -124,16 +134,22 @@ export function toBibtex(p: Publication) {
     misc: 'howpublished',
     phdthesis: 'school',
   }[bibType];
-  const last = (p.authors[0] ?? 'anon').trim().split(/\s+/).pop() ?? 'anon';
+  const firstAuthor = (p.authors[0] ?? 'anon').trim().replace(/[*†‡]+$/u, '');
+  const last = firstAuthor.split(/\s+/).pop() ?? 'anon';
   const word = p.title.split(/\s+/).find((w) => w.replace(/[^A-Za-z]/g, '').length > 3) ?? 'paper';
   const key = `${last}${p.year}${word}`.replace(/[^A-Za-z0-9]/g, '').toLowerCase();
   const fields: [string, string | number | undefined][] = [
-    ['title', `{${p.title}}`],
-    ['author', p.authors.join(' and ')],
-    [venueField, p.venue],
+    ['title', `{${escapeBib(p.title)}}`],
+    ['author', p.authors.map((a) => escapeBib(a.replace(/[*†‡]+$/u, '').trim())).join(' and ')],
+    [venueField, escapeBib(p.venue)],
     ['year', p.year],
+    ['month', p.month ? escapeBib(p.month) : undefined],
+    ['volume', p.volume],
+    ['number', p.issue],
+    ['pages', p.pages],
     ['doi', p.doi],
     ['url', p.url],
+    ['note', p.note ? escapeBib(p.note) : undefined],
   ];
   const body = fields
     .filter(([, v]) => v !== undefined && v !== '')

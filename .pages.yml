@@ -28,26 +28,32 @@ content:
       - name: shortName
         label: Initials (logo)
         type: string
-        description: "Two letters shown in the logo, e.g. **YN**. Leave empty to generate them from your name."
+        description: "Two letters shown in the logo, e.g. **LT**. Leave empty to generate them from your name."
       - name: position
+        label: Position
         type: string
         required: true
-        description: "e.g. PhD Researcher in Computational Biology"
+        description: "e.g. PhD Candidate in Protein Aggregation"
       - name: affiliation
+        label: Affiliation
         type: string
         required: true
       - name: affiliationUrl
         label: Affiliation website
         type: string
       - name: location
+        label: Location
         type: string
       - name: email
+        label: Email
         type: string
         required: true
       - name: photo
+        label: Portrait photo
         type: image
         description: "A portrait, ideally 4:5 (e.g. 800×1000 px). Leave empty to show your initials."
       - name: tagline
+        label: Tagline
         type: text
         required: true
         description: "One sentence shown in large type on the home page. Wrap words in *asterisks* to highlight them."
@@ -65,6 +71,7 @@ content:
             type: boolean
             default: true
           - name: text
+            label: Sticker text
             type: string
             description: "e.g. Open to postdoc positions · 2027"
       - name: interests
@@ -75,15 +82,18 @@ content:
         label: Your name in author lists
         type: string
         list: true
-        description: "Variants such as **Y. Name** — these are highlighted in publication author lists."
+        description: "Variants such as **L. Tian** or **Limin Tian** — highlighted in publication author lists."
       - name: links
+        label: Links
         type: object
         list: true
         fields:
           - name: label
+            label: Label
             type: string
             required: true
           - name: url
+            label: URL
             type: string
             required: true
 
@@ -92,74 +102,85 @@ content:
     type: file
     path: src/content/cv.yaml
     fields:
+      - name: updated
+        label: Last updated
+        type: date
+        description: "Shown beneath the Download PDF button on the CV page."
       - name: education
+        label: Education
         type: object
         list: true
         fields:
-          - { name: degree, type: string, required: true }
-          - { name: institution, type: string, required: true }
-          - { name: location, type: string }
-          - { name: start, type: string, required: true, description: "e.g. 2023" }
-          - { name: end, type: string, description: "Leave empty if ongoing" }
-          - { name: thesis, type: string }
-          - { name: advisor, type: string }
-          - { name: details, type: string, list: true }
+          - { name: degree, label: Degree, type: string, required: true }
+          - { name: institution, label: Institution, type: string, required: true }
+          - { name: location, label: Location, type: string }
+          - { name: start, label: Start, type: string, required: true, description: "e.g. 2023" }
+          - { name: end, label: End, type: string, description: "Leave empty if ongoing" }
+          - { name: thesis, label: Thesis, type: string }
+          - { name: advisor, label: Advisor, type: string }
+          - { name: details, label: Details, type: string, list: true }
       - name: positions
+        label: Positions
         type: object
         list: true
         fields:
-          - { name: title, type: string, required: true }
+          - { name: title, label: Title, type: string, required: true }
           - { name: org, label: Organisation, type: string, required: true }
-          - { name: location, type: string }
-          - { name: start, type: string, required: true }
-          - { name: end, type: string, description: "Leave empty if ongoing" }
-          - { name: details, type: string, list: true }
+          - { name: location, label: Location, type: string }
+          - { name: start, label: Start, type: string, required: true }
+          - { name: end, label: End, type: string, description: "Leave empty if ongoing" }
+          - { name: details, label: Details, type: string, list: true }
       - name: awards
         label: Awards & funding
         type: object
         list: true
         fields:
-          - { name: title, type: string, required: true }
+          - { name: title, label: Title, type: string, required: true }
           - { name: org, label: Organisation, type: string }
-          - { name: year, type: string, required: true }
-          - { name: note, type: string }
+          - { name: year, label: Year, type: string, required: true }
+          - { name: note, label: Note, type: string }
       - name: talks
+        label: Talks & presentations
         type: object
         list: true
         fields:
-          - { name: title, type: string, required: true }
-          - { name: event, type: string, required: true }
-          - { name: location, type: string }
-          - { name: date, type: string, required: true, description: "e.g. 2025 or May 2025" }
-          - { name: kind, type: string, description: "e.g. Invited talk, Poster" }
-          - { name: url, type: string }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: event, label: Event, type: string, required: true }
+          - { name: location, label: Location, type: string }
+          - { name: date, label: Date, type: string, required: true, description: "e.g. 2025 or May 2025" }
+          - { name: kind, label: Type, type: string, description: "e.g. Invited talk, Poster" }
+          - { name: url, label: Link, type: string }
       - name: teaching
+        label: Teaching
         type: object
         list: true
         fields:
-          - { name: role, type: string, required: true }
-          - { name: course, type: string, required: true }
-          - { name: institution, type: string }
-          - { name: term, type: string, required: true }
+          - { name: role, label: Role, type: string, required: true }
+          - { name: course, label: Course, type: string, required: true }
+          - { name: institution, label: Institution, type: string }
+          - { name: term, label: Term, type: string, required: true }
       - name: service
+        label: Service
         type: object
         list: true
         fields:
-          - { name: role, type: string, required: true }
-          - { name: detail, type: string }
-          - { name: year, type: string }
+          - { name: role, label: Role, type: string, required: true }
+          - { name: detail, label: Detail, type: string }
+          - { name: year, label: Year, type: string }
       - name: skills
+        label: Skills
         type: object
         list: true
         fields:
-          - { name: group, type: string, required: true }
-          - { name: items, type: string, list: true }
+          - { name: group, label: Category, type: string, required: true }
+          - { name: items, label: Items, type: string, list: true }
       - name: languages
+        label: Languages
         type: object
         list: true
         fields:
-          - { name: name, type: string, required: true }
-          - { name: level, type: string, required: true }
+          - { name: name, label: Language, type: string, required: true }
+          - { name: level, label: Proficiency, type: string, required: true }
 
   - name: publications
     label: Publications
@@ -167,20 +188,27 @@ content:
     path: src/content/publications.yaml
     list: true
     fields:
-      - { name: title, type: string, required: true }
+      - { name: title, label: Title, type: string, required: true }
       - name: authors
+        label: Authors
         type: string
         list: true
         required: true
-        description: "One author per row, in order."
-      - { name: venue, type: string, required: true, description: "Journal, conference or publisher" }
-      - { name: year, type: number, required: true }
+        description: "One author per row, in order. Add * for co-first authors (e.g. Limin Tian*)."
+      - { name: venue, label: Venue, type: string, required: true, description: "Journal, conference or publisher" }
+      - { name: year, label: Year, type: number, required: true }
+      - { name: month, label: Month, type: string, description: "Optional, e.g. May" }
+      - { name: volume, label: Volume, type: string, description: "Optional journal volume, e.g. 12" }
+      - { name: issue, label: Issue, type: string, description: "Optional journal issue, e.g. 4" }
+      - { name: pages, label: Pages, type: string, description: "Optional page range or article ID, e.g. 101–115" }
       - name: type
+        label: Type
         type: select
         required: true
         options:
           values: [journal, conference, workshop, chapter, preprint, thesis, other]
-      - { name: status, type: string, description: "Optional, e.g. In press, Under review" }
+      - { name: status, label: Status, type: string, description: "Optional, e.g. In press, Under review" }
+      - { name: note, label: Footnote, type: string, description: "Optional, e.g. * Equal contribution" }
       - { name: doi, label: DOI, type: string, description: "e.g. 10.1000/xyz123" }
       - { name: url, label: Link, type: string }
       - name: pdf
@@ -188,11 +216,11 @@ content:
         type: file
         options:
           media: files
-      - { name: code, type: string }
-      - { name: data, type: string }
-      - { name: slides, type: string }
-      - { name: abstract, type: text }
-      - { name: award, type: string, description: "e.g. Best Paper Award" }
+      - { name: code, label: Code URL, type: string }
+      - { name: data, label: Data URL, type: string }
+      - { name: slides, label: Slides URL, type: string }
+      - { name: abstract, label: Abstract, type: text }
+      - { name: award, label: Award, type: string, description: "e.g. Best Paper Award" }
       - { name: featured, label: Show on home page, type: boolean, default: false }
 
   - name: research
@@ -201,28 +229,30 @@ content:
     path: src/content/research
     filename: "{primary}.md"
     fields:
-      - { name: title, type: string, required: true }
-      - { name: summary, type: text, required: true, description: "1–2 sentences for the project card." }
-      - { name: start, type: string, required: true, description: "e.g. 2023" }
-      - { name: end, type: string, description: "Leave empty if ongoing" }
+      - { name: title, label: Title, type: string, required: true }
+      - { name: summary, label: Summary, type: text, required: true, description: "1–2 sentences for the project card." }
+      - { name: start, label: Start, type: string, required: true, description: "e.g. 2023" }
+      - { name: end, label: End, type: string, description: "Leave empty if ongoing" }
       - name: status
+        label: Status
         type: select
         default: ongoing
         options:
           values: [ongoing, completed]
       - { name: role, label: My role, type: string }
-      - { name: collaborators, type: string, list: true }
-      - { name: tags, type: string, list: true }
+      - { name: collaborators, label: Collaborators, type: string, list: true }
+      - { name: tags, label: Tags, type: string, list: true }
       - { name: cover, label: Cover image, type: image }
       - { name: coverAlt, label: Cover image description, type: string }
       - name: links
+        label: Links
         type: object
         list: true
         fields:
-          - { name: label, type: string, required: true }
-          - { name: url, type: string, required: true }
+          - { name: label, label: Label, type: string, required: true }
+          - { name: url, label: URL, type: string, required: true }
       - { name: featured, label: Show on home page, type: boolean, default: false }
-      - { name: order, type: number, default: 100, description: "Lower numbers appear first." }
+      - { name: order, label: Order, type: number, default: 100, description: "Lower numbers appear first." }
       - { name: body, label: Case study, type: rich-text }
 
   - name: blog
@@ -230,13 +260,13 @@ content:
     type: collection
     path: src/content/blog
     fields:
-      - { name: title, type: string, required: true }
-      - { name: description, type: text, required: true }
-      - { name: date, type: date, required: true }
-      - { name: updated, type: date, default: "" }
-      - { name: tags, type: string, list: true }
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Description, type: text, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: updated, label: Updated, type: date, default: "" }
+      - { name: tags, label: Tags, type: string, list: true }
       - { name: draft, label: Draft (hidden), type: boolean, default: false }
-      - { name: body, type: rich-text }
+      - { name: body, label: Body, type: rich-text }
 
   - name: pages
     label: Pages
@@ -247,33 +277,33 @@ content:
         type: file
         path: src/content/pages/about.md
         fields:
-          - { name: title, type: string, required: true }
-          - { name: description, type: text }
-          - { name: body, type: rich-text }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: description, label: Description, type: text }
+          - { name: body, label: Body, type: rich-text }
       - name: now
         label: Now
         type: file
         path: src/content/pages/now.md
         fields:
-          - { name: title, type: string, required: true }
+          - { name: title, label: Title, type: string, required: true }
           - { name: description, label: Summary, type: text, description: "Shown on the home page." }
-          - { name: updated, type: date }
-          - { name: body, type: rich-text }
+          - { name: updated, label: Last updated, type: date }
+          - { name: body, label: Body, type: rich-text }
       - name: impressum
         label: Impressum
         type: file
         path: src/content/pages/impressum.md
         fields:
-          - { name: title, type: string, required: true }
-          - { name: description, type: text }
-          - { name: updated, type: date }
-          - { name: body, type: rich-text }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: description, label: Description, type: text }
+          - { name: updated, label: Last updated, type: date }
+          - { name: body, label: Body, type: rich-text }
       - name: privacy
         label: Privacy
         type: file
         path: src/content/pages/privacy.md
         fields:
-          - { name: title, type: string, required: true }
-          - { name: description, type: text }
-          - { name: updated, type: date }
-          - { name: body, type: rich-text }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: description, label: Description, type: text }
+          - { name: updated, label: Last updated, type: date }
+          - { name: body, label: Body, type: rich-text }

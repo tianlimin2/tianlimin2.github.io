@@ -8,9 +8,23 @@ const profile = await getProfile();
 const cv = await getCv();
 const page = await getPage('about');
 const { Content } = await render(page);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: profile.name,
+    jobTitle: profile.position,
+    affiliation: { '@type': 'Organization', name: profile.affiliation, url: profile.affiliationUrl },
+    url: Astro.site?.href,
+    email: `mailto:${profile.email}`,
+    sameAs: profile.links.map((l) => l.url),
+  },
+};
 ---
 
-<BaseLayout title={page.data.title} description={page.data.description ?? profile.bio} ogKey="about">
+<BaseLayout title={page.data.title} description={page.data.description ?? profile.bio} ogKey="about" jsonLd={jsonLd}>
   <PageHeader label="About" title={page.data.title} intro={page.data.description} accent="pink" />
 
   <div class="wrap article-layout">

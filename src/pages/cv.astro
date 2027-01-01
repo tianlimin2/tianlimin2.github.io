@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
+  citationTail,
   formatDate,
   getCv,
   getProfile,
@@ -32,7 +33,14 @@ const pubGroups = typeOrder
     <header class="card cv-header">
       <div>
         <h1 class="cv-name">{profile.name}</h1>
-        <p class="cv-role">{`${profile.position}, ${profile.affiliation}`}</p>
+        <p class="cv-role">
+          {`${profile.position}, `}
+          {profile.affiliationUrl ? (
+            <a href={profile.affiliationUrl} target="_blank" rel="noopener">{profile.affiliation}</a>
+          ) : (
+            profile.affiliation
+          )}
+        </p>
         <ul class="cv-contact">
           <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
           <li><a href={site}>{host}</a></li>
@@ -40,7 +48,7 @@ const pubGroups = typeOrder
           {
             profile.links.map((l) => (
               <li>
-                <a href={l.url}>{l.label}</a>
+                <a href={l.url} target="_blank" rel="noopener">{l.label}</a>
               </li>
             ))
           }
@@ -48,7 +56,7 @@ const pubGroups = typeOrder
       </div>
       <div class="cv-actions no-print">
         <a class="btn btn-yellow" href="/cv.pdf" download={pdfName}>Download PDF</a>
-        <span class="cv-updated">{`Updated ${formatDate(new Date())}`}</span>
+        {cv.updated && <span class="cv-updated">{`Updated ${formatDate(cv.updated)}`}</span>}
       </div>
     </header>
 
@@ -129,8 +137,9 @@ const pubGroups = typeOrder
                     ))}
                     {`. ${pub.title}. `}
                     <em>{pub.venue}</em>
-                    {`, ${pub.year}.`}
+                    {`, ${citationTail(pub)}.`}
                     {pub.status ? ` (${pub.status})` : ''}
+                    {pub.note ? ` [${pub.note}]` : ''}
                     {pub.award ? ` ★ ${pub.award}` : ''}
                   </li>
                 ))}
@@ -167,7 +176,7 @@ const pubGroups = typeOrder
             <div class="cv-row">
               <div class="cv-when">{t.date}</div>
               <div class="cv-what">
-                <h3>{t.url ? <a href={t.url}>{t.title}</a> : t.title}</h3>
+                <h3>{t.url ? <a href={t.url} target="_blank" rel="noopener">{t.title}</a> : t.title}</h3>
                 <p class="cv-org">{[t.kind, t.event, t.location].filter(Boolean).join(' · ')}</p>
               </div>
             </div>

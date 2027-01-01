@@ -101,6 +101,7 @@ const profile = defineCollection({
 const cv = defineCollection({
   loader: file('src/content/cv.yaml', { parser: singleton('cv') }),
   schema: z.object({
+    updated: optDate,
     education: listOf(
       z.object({
         degree: text,
@@ -187,6 +188,11 @@ const publications = defineCollection({
     type: z.enum(PUBLICATION_TYPES, {
       error: `type must be one of: ${PUBLICATION_TYPES.join(', ')}`,
     }),
+    volume: optYearish,
+    issue: optYearish,
+    pages: optText,
+    month: optText,
+    note: optText,
     status: optText,
     doi: optText,
     url: optText,

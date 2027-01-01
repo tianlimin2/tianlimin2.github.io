@@ -65,7 +65,11 @@ const jsonLd = {
           {`${profile.position} `}
           <span class="at">@</span>
           {' '}
-          {profile.affiliationUrl ? <a href={profile.affiliationUrl}>{profile.affiliation}</a> : profile.affiliation}
+          {profile.affiliationUrl ? (
+            <a href={profile.affiliationUrl} target="_blank" rel="noopener">{profile.affiliation}</a>
+          ) : (
+            profile.affiliation
+          )}
         </p>
         <p class="hero-tagline">{tagline.map((part) => (part.mark ? <mark class="mark">{part.text}</mark> : part.text))}</p>
         <div class="hero-actions">
