@@ -1,20 +1,14 @@
 ---
 title: What I’m doing now
-description: Writing up my main thesis chapter, preparing a conference talk, and settling into life in [City].
-updated: 2026-12-30
+description: Pursuing my PhD in Protein Aggregation at UAB in Barcelona, exploring AI and computational approaches in protein science and drug discovery.
+updated: 2027-01-01
 ---
 
 ## Research
 
-- Writing up the main chapter of my thesis
-- Preparing a talk for [Conference] in spring
-- Reviewing papers for [Journal]
+- Conducting doctoral research in **Protein Aggregation** at Universitat Autònoma de Barcelona (UAB)
+- Exploring how machine learning, LLMs, and computational modeling can accelerate biomedical and drug discovery workflows
 
-## Learning
+## Location
 
-- Reading *[a book you are reading]*
-- Practising German — slowly but surely
-
-## Life
-
-Based in [City, Country]. Spending weekends [hiking / cycling / exploring cafés].
+Based in **Barcelona, Spain**.

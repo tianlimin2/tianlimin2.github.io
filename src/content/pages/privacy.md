@@ -1,7 +1,7 @@
 ---
 title: Privacy policy
 description: How this website handles your data — in short, it collects none.
-updated: 2026-12-30
+updated: 2027-01-01
 ---
 
 This website follows the data-minimisation principle of the EU General Data Protection Regulation (GDPR).
@@ -22,4 +22,4 @@ If you email me, I use your message only to reply to you. You can ask me to dele
 
 ## Your rights
 
-Under the GDPR you have the right to access, correct and delete your personal data and to lodge a complaint with a data-protection authority. Contact: your.name@example.org
+Under the GDPR you have the right to access, correct and delete your personal data and to lodge a complaint with a data-protection authority. Contact: [tianlimin2@gmail.com](mailto:tianlimin2@gmail.com)

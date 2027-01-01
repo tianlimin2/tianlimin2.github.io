@@ -1,20 +1,20 @@
 ---
 title: About me
-description: The longer story — how I got here, what drives my research, and life outside the lab.
+description: Interdisciplinary researcher bridging molecular biology, preclinical drug development, and artificial intelligence.
 ---
 
-## How I got here
+## Background
 
-Tell the story of your path into research in a few paragraphs. Where did you start? What question first hooked you? Which people or moments changed your direction?
+I believe artificial intelligence can meaningfully accelerate drug design and development, and my academic and industry path has been built around connecting both sides of that bridge.
 
-## What drives my research
+I started in wet-lab life sciences — completing a B.E. in Bioengineering at **Liaocheng University** and an M.Sc. in Biochemistry and Molecular Biology at **Northeast Agricultural University**, where I engineered recombinant oncolytic Newcastle disease viruses (`rNDV-mOX40L`) for colorectal cancer immunotherapy. Afterwards, I spent nearly two years at **WuXi AppTec** in the Oncology and Immunology department, building virus drug evaluation protocols and supporting preclinical IND filings.
 
-Describe the bigger picture: the kind of problems you want to solve over the next ten years, and the values that guide how you work — open science, collaboration, rigour, curiosity.
+To bring computational and AI tools directly into biomedical discovery, I moved to France to complete an Engineer's degree (M2) in Data & Artificial Intelligence at **ESILV** in Paris, alongside AI research internships at **Guangdong CAS Angels Biotechnology** (personalized healthcare LLM systems) and **CNRS** in Montpellier.
 
-## Outside of research
+## Current Research
 
-A few human details make you memorable: hobbies, places you love in Europe, a book you keep recommending.
+I am currently a PhD candidate in **Protein Aggregation** at **Universitat Autònoma de Barcelona (UAB)** in Barcelona, Spain, continuing to work at the intersection of protein science, computational modeling, and AI-driven biomedical discovery.
 
-## Working with me
+## Get in Touch
 
-If you are a student, a potential collaborator or a recruiter, say what you are open to and how best to reach you.
+I am always glad to connect with researchers, potential collaborators, and people working at the intersection of AI and life sciences. The easiest way to reach me is by email at [tianlimin2@gmail.com](mailto:tianlimin2@gmail.com) or via [LinkedIn](https://www.linkedin.com/in/limin-tian).

@@ -1,101 +1,100 @@
-# ─────────────────────────────────────────────────────────────
-# Your CV. Edit it in Pages CMS → "CV" (recommended).
-# Publications are NOT here — they come from publications.yaml.
-# ─────────────────────────────────────────────────────────────
-updated: 2026-12-30
+updated: 2027-01-01
 education:
-  - degree: PhD in Your Field
-    institution: Your University
-    location: City, Country
-    start: "2023"
-    thesis: "[Working title of your dissertation]"
-    advisor: Prof. [Advisor Name]
+  - degree: PhD Candidate, Protein Aggregation
+    institution: Universitat Autònoma de Barcelona (UAB)
+    location: Barcelona, Spain
+    start: "2025"
     details: []
-  - degree: MSc in Your Field
-    institution: Previous University
-    location: City, Country
-    start: "2021"
-    end: "2023"
-    thesis: "[Title of your master's thesis]"
+  - degree: "Engineer's Degree (M2), Data & Artificial Intelligence"
+    institution: "ESILV — École Supérieure d'Ingénieurs Léonard de Vinci"
+    location: Paris, France
+    start: "Sep 2023"
+    end: "Jun 2025"
+    details: []
+  - degree: "Master's Degree, Biochemistry and Molecular Biology"
+    institution: Northeast Agricultural University
+    location: China
+    start: "Sep 2018"
+    end: "Jun 2021"
     details:
-      - Graduated with distinction (replace or delete)
-  - degree: BSc in Your Field
-    institution: First University
-    location: City, Country
-    start: "2017"
-    end: "2021"
+      - "Research on recombinant oncolytic Newcastle disease virus (rNDV-mOX40L) for colorectal cancer immunotherapy."
+  - degree: "Bachelor of Engineering (B.E.), Bioengineering"
+    institution: Liaocheng University
+    location: China
+    start: "Sep 2014"
+    end: "Jun 2018"
     details: []
 
 positions:
-  - title: Doctoral Researcher
-    org: "[Lab / Group name], Your University"
-    location: City, Country
-    start: "2023"
+  - title: PhD Candidate in Protein Aggregation
+    org: Universitat Autònoma de Barcelona (UAB)
+    location: Barcelona, Spain
+    start: "2025"
+    details: []
+  - title: Student Intern
+    org: CNRS
+    location: Montpellier, France
+    start: "Feb 2025"
+    end: "Jul 2025"
+    details: []
+  - title: Intern
+    org: "Guangdong CAS Angels Biotechnology Co., Ltd"
+    location: Guangdong, China
+    start: "Apr 2024"
+    end: "Aug 2024"
     details:
-      - "[What you do — one line about your main responsibility]"
-  - title: Research Assistant
-    org: "[Lab / Group name], Previous University"
-    location: City, Country
-    start: "2021"
-    end: "2023"
+      - "Led the AI personalization response project, designing and developing personalized response mechanisms."
+      - "Optimized system response accuracy and personalization across medical and everyday conversation scenarios."
+      - "Led dataset collection and construction, and implemented memory mechanism evaluation and optimization to improve response accuracy and consistency."
+  - title: Mid-Level Researcher
+    org: WuXi AppTec
+    location: China
+    start: "Dec 2022"
+    end: "Apr 2023"
+    details: []
+  - title: Junior Researcher (Oncology & Immunology Department)
+    org: WuXi AppTec
+    location: China
+    start: "Sep 2021"
+    end: "Dec 2022"
     details:
-      - "[What you worked on]"
+      - "Developed and optimized virus drug evaluation protocols and assisted in building the oncolytic virus drug platform."
+      - "Provided experimental and technical data support for clients filing preclinical Investigational New Drug (IND) applications."
+      - "Presented research findings in team meetings and conferences."
 
-awards:
-  - title: "[Scholarship or fellowship name]"
-    org: "[Funding body]"
-    year: "2024"
-    note: "[Amount or one-line description — optional]"
-  - title: "[Best poster / paper award]"
-    org: "[Conference name]"
-    year: "2023"
-
-talks:
-  - title: "[Title of your talk]"
-    event: "[Conference or seminar name]"
-    location: City, Country
-    date: "2025"
-    kind: Contributed talk
-  - title: "[Title of your poster]"
-    event: "[Conference name]"
-    location: City, Country
-    date: "2024"
-    kind: Poster
-
-teaching:
-  - role: Teaching Assistant
-    course: "[Course name]"
-    institution: Your University
-    term: Winter 2024/25
-
-service:
-  - role: Reviewer
-    detail: "[Journal or conference names]"
-    year: "2024–present"
-  - role: "[Organising committee member]"
-    detail: "[Workshop / seminar series]"
-    year: "2025"
+awards: []
+talks: []
+teaching: []
+service: []
 
 skills:
-  - group: Methods
+  - group: AI & Data Science
     items:
-      - "[Method 1]"
-      - "[Method 2]"
-      - "[Method 3]"
-  - group: Programming
-    items:
+      - Large Language Models (LLM)
+      - AI Agents
+      - Machine Learning
+      - Knowledge Graphs
       - Python
-      - R
-      - Git
-  - group: Tools
+  - group: Computational Drug Design
     items:
-      - LaTeX
-      - "[Lab equipment or software]"
+      - Molecular Modeling (Discovery Studio)
+      - Molecular Docking (iGEMDOCK)
+      - AI for Drug Discovery
+  - group: Molecular Biology & Biomedicine
+    items:
+      - Molecular Biology
+      - Genetic Engineering & Reverse Genetics
+      - Oncolytic Virotherapy
+      - Preclinical IND Support
+  - group: Research & Management
+    items:
+      - Project Management
+      - Experimental Protocol Design
 
 languages:
   - name: Chinese
-    level: Native
+    level: Native / Full Professional
   - name: English
-    level: Fluent (C1)
-  - name: German
-    level: Intermediate (B1)
+    level: Professional Working
+  - name: French
+    level: Elementary

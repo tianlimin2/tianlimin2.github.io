@@ -1,34 +1,27 @@
 name: Limin TIAN
 shortName: LT
 position: PhD Candidate in Protein Aggregation
-affiliation: UAB
-affiliationUrl: https://example.org
-location: City, Country
-email: your.name@example.org
-tagline: >-
-  I study *how [your topic] works* — combining [method A] and [method B] to
-  answer *[the big question]*.
-bio: >-
-  I am a researcher at Your University working on [your topic]. My work sits at
-  the intersection of [field A] and [field B]. Replace this short bio in Pages
-  CMS → Profile; it is also used as the description search engines show.
+affiliation: Universitat Autònoma de Barcelona (UAB)
+affiliationUrl: https://www.uab.cat/
+location: Barcelona, Spain
+email: tianlimin2@gmail.com
+tagline: "Bridging *artificial intelligence* and *biomedical research* — from protein aggregation and molecular design to *AI-driven drug discovery*."
+bio: "I am a PhD candidate in Protein Aggregation at Universitat Autònoma de Barcelona (UAB), combining a background in molecular biology, preclinical oncology drug development, and Data & AI engineering (ESILV, Paris). My work focuses on applying artificial intelligence and computational methods to protein science and drug discovery."
 status:
   show: true
-  text: Open to postdoc positions · 2027
+  text: PhD Candidate · UAB, Barcelona
 interests:
-  - Your main research area
-  - A second research theme
-  - Methods you are known for
-  - An application domain
-  - Something you want to explore
+  - Protein Aggregation
+  - AI for Drug Discovery
+  - Large Language Models & AI Agents
+  - Computer-Aided Molecular Design
+  - Oncology & Immunotherapy
 authorNames:
-  - Y. Name
+  - Limin Tian
+  - Limin TIAN
+  - L. Tian
 links:
-  - label: Google Scholar
-    url: https://scholar.google.com/
-  - label: ORCID
-    url: https://orcid.org/
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/limin-tian
   - label: GitHub
     url: https://github.com/tianlimin2
-  - label: LinkedIn
-    url: https://www.linkedin.com/

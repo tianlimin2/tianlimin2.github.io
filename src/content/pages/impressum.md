@@ -1,22 +1,19 @@
 ---
 title: Impressum
-description: Legal notice for this website.
-updated: 2026-12-30
+description: Contact and responsibility notice for this personal academic website.
+updated: 2027-01-01
 ---
-
-> **Placeholder — please replace.** If you live in Germany or Austria and this website is publicly accessible and not purely private, you may be required to provide the details below (e.g. under § 5 DDG in Germany). If unsure, check with your university or a legal advisor.
 
 **Responsible for this website**
 
-Your Name\
-[Street and number]\
-[Postcode and city]\
-[Country]
+Limin TIAN\
+Universitat Autònoma de Barcelona (UAB)\
+Barcelona, Spain
 
 **Contact**
 
-Email: your.name@example.org
+Email: [tianlimin2@gmail.com](mailto:tianlimin2@gmail.com)
 
 **Responsibility for content**
 
-The content of this website was created with care. I am not responsible for the content of external websites linked from here.
+This is a non-commercial personal academic website. Content is prepared with care; I am not responsible for the content of external websites linked from here.
